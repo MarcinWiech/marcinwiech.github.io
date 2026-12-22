@@ -58,20 +58,14 @@ footer.fixed-bottom {
   }
 }
 
-// Give each pair a common height while keeping the full, uncropped photographs.
-.photograph-row {
-  display: flex;
-  justify-content: center;
-  gap: clamp(0.5rem, 3vw, 1.875rem);
+.photograph-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2.5vw, 1.5rem);
   margin-block: 1.5rem;
 
-  .photograph {
-    flex: var(--photo-ratio) 1 0;
-    min-width: 0;
-    max-width: calc(23rem * var(--photo-ratio));
-  }
-
   figure {
+    min-width: 0;
     margin: 0;
   }
 
@@ -79,7 +73,12 @@ footer.fixed-bottom {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: var(--photo-ratio);
-    object-fit: contain;
+    aspect-ratio: 1;
+    object-fit: cover;
   }
+}
+
+// Medium Zoom clones the square tile outside the grid.
+.photograph-image.medium-zoom-image--opened {
+  object-fit: contain;
 }
