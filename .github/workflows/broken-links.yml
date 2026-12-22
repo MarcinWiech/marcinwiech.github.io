@@ -48,12 +48,11 @@ jobs:
         uses: lycheeverse/lychee-action@v2.1.0
         with:
           fail: true
-          # Archived template guides and samples describe the old theme.
-          # Generated pages with Liquid are checked by the built-site workflow.
+          # Check active site content and local setup instructions. The built-site
+          # workflow covers links produced by Liquid.
           args: >-
             --user-agent 'curl/7.54'
-            --exclude-path '(^|/)(README|CUSTOMIZE|FAQ)\.md$'
-            --exclude-path '(^|/)_unused_(pages|posts|projects)/'
             --exclude-path _pages/404.md
             --exclude-path _pages/blog.md
-            --verbose --no-progress './**/*.md' './**/*.html'
+            --verbose --no-progress
+            '_pages/**/*.md' '_posts/**/*.md' 'assets/**/*.html' 'commands.md'
