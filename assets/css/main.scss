@@ -171,6 +171,17 @@ html:has(.photograph-viewer[open]) {
   }
 }
 
+@media (max-width: 575.98px), (max-width: 900px) and (pointer: coarse) {
+  .photograph-stage {
+    grid-template-columns: minmax(0, 1fr);
+
+    .photograph-previous,
+    .photograph-next {
+      display: none;
+    }
+  }
+}
+
 .photograph-thumbnails {
   display: flex;
   gap: 0.5rem;
