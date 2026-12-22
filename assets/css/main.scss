@@ -57,3 +57,150 @@ footer.fixed-bottom {
     }
   }
 }
+
+.photograph-grid {
+  --photograph-gap: clamp(0.75rem, 2.5vw, 1.5rem);
+
+  display: grid;
+  gap: var(--photograph-gap);
+  margin-block: 1.5rem;
+
+  .photograph-pair {
+    display: flex;
+    gap: var(--photograph-gap);
+  }
+
+  a {
+    --preview-ratio: 1.2;
+
+    flex: var(--preview-ratio) 1 0;
+    min-width: 0;
+  }
+
+  .photograph-portrait {
+    --preview-ratio: 0.833333;
+  }
+
+  figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--preview-ratio);
+    object-fit: cover;
+  }
+}
+
+html:has(.photograph-viewer[open]) {
+  overflow: hidden;
+}
+
+.photograph-viewer {
+  --global-text-color: #fff;
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  border: 0;
+  background: #141414;
+  color: var(--global-text-color);
+
+  &[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+
+  &::backdrop {
+    background: #141414;
+  }
+
+  button {
+    border: 0;
+    border-radius: 0.35rem;
+    color: inherit;
+    background: #323232;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.photograph-viewer-header,
+.photograph-stage {
+  display: grid;
+  align-items: center;
+  gap: 0.4rem;
+
+  button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    font-size: 1.75rem;
+    line-height: 1;
+  }
+}
+
+.photograph-viewer-header {
+  grid-template-columns: 1fr auto;
+}
+
+.photograph-stage {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr);
+  touch-action: pan-y pinch-zoom;
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    user-select: none;
+  }
+}
+
+.photograph-thumbnails {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  overscroll-behavior-x: contain;
+
+  button {
+    flex: 0 0 clamp(2.75rem, 7vw, 4rem);
+    padding: 0;
+    aspect-ratio: 1;
+    opacity: 0.65;
+
+    &[aria-current="true"],
+    &:hover,
+    &:focus-visible {
+      opacity: 1;
+    }
+
+    &[aria-current="true"] {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+  }
+}
