@@ -57,3 +57,29 @@ footer.fixed-bottom {
     }
   }
 }
+
+// Give each pair a common height while keeping the full, uncropped photographs.
+.photograph-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 1.875rem);
+  margin-block: 1.5rem;
+
+  .photograph {
+    flex: var(--photo-ratio) 1 0;
+    min-width: 0;
+    max-width: calc(23rem * var(--photo-ratio));
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--photo-ratio);
+    object-fit: contain;
+  }
+}
