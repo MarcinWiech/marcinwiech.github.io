@@ -8,4 +8,4 @@ bundle install
 bundle exec jekyll serve --trace
 ```
 
-Open [localhost:4000](http://localhost:4000).
+Open `http://localhost:4000` in your browser.
