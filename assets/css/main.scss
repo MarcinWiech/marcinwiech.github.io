@@ -58,12 +58,6 @@ footer.fixed-bottom {
   }
 }
 
-.post .profile img {
-  aspect-ratio: 511 / 512;
-  object-fit: cover;
-  object-position: center 12%;
-}
-
 .photograph-grid {
   --photograph-gap: clamp(0.75rem, 2.5vw, 1.5rem);
 

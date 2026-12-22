@@ -6,7 +6,7 @@ subtitle:
 
 profile:
   align: right
-  image: marcin_pic.jpg
+  image: marcin_portrait_wide.png
   image_circular: false # crops the image to make it circular
   # more_info: >
   #   <p>555 your office number</p>
