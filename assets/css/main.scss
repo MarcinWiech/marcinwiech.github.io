@@ -59,10 +59,27 @@ footer.fixed-bottom {
 }
 
 .photograph-grid {
+  --photograph-gap: clamp(0.75rem, 2.5vw, 1.5rem);
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  gap: var(--photograph-gap);
   margin-block: 1.5rem;
+
+  .photograph-pair {
+    display: flex;
+    gap: var(--photograph-gap);
+  }
+
+  a {
+    --preview-ratio: 1.2;
+
+    flex: var(--preview-ratio) 1 0;
+    min-width: 0;
+  }
+
+  .photograph-portrait {
+    --preview-ratio: 0.833333;
+  }
 
   figure {
     min-width: 0;
@@ -73,7 +90,7 @@ footer.fixed-bottom {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: var(--preview-ratio);
     object-fit: cover;
   }
 }
